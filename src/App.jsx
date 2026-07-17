@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import HajjPackages from './pages/HajjPackages'
 import UmrahPackages from './pages/UmrahPackages'
 import AboutUs from './pages/AboutUs'
+import Gallery from './pages/Gallery'
 import Contact from './pages/Contact'
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
         <Route path="/hajj-packages" element={<HajjPackages />} />
         <Route path="/umrah-packages" element={<UmrahPackages />} />
         <Route path="/about" element={<AboutUs />} />
+        <Route path="/gallery" element={<Gallery />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />

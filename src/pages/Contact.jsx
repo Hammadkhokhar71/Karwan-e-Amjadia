@@ -1,28 +1,31 @@
 import { motion } from 'framer-motion'
 import { FiMapPin, FiPhone, FiMail, FiClock } from 'react-icons/fi'
 import ContactForm from '../components/ContactForm'
+import { useLanguage } from '../context/LanguageContext'
 
 const Contact = () => {
-const contactInfo = [
+  const { t } = useLanguage()
+
+  const contactInfo = [
     {
       icon: <FiMapPin />,
-      title: 'Hamara Address',
+      title: t('addressTitle'),
       detail: 'Shop No. 3A, Al Jaffar Square, Opposite Aaj TV, Gurumandir, Karachi, Pakistan',
     },
     {
       icon: <FiPhone />,
-      title: 'Phone Number',
+      title: t('phoneTitle'),
       detail: '0300-2396545',
     },
     {
       icon: <FiMail />,
-      title: 'Email Address',
+      title: t('emailTitle'),
       detail: 'karwaneamjadia4193@gmail.com',
     },
     {
       icon: <FiClock />,
-      title: 'Office Timing',
-      detail: 'Mon - Sat: 9:00 AM - 8:00 PM',
+      title: t('timingTitle'),
+      detail: t('timingDetail'),
     },
   ]
 
@@ -41,14 +44,13 @@ const contactInfo = [
           className="max-w-4xl mx-auto text-center px-6 relative z-10"
         >
           <span className="inline-block bg-yellow-500/20 text-yellow-400 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-            Rabta Karein
+            {t('contactHeaderTag')}
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold text-white mb-4">
-            Hum Se Rabta Karein
+            {t('contactHeaderTitle')}
           </h1>
           <p className="text-gray-200 max-w-2xl mx-auto">
-            Koi bhi sawal ho ya booking karni ho, hamari team aap ki madad
-            ke liye hamesha hazir hai.
+            {t('contactHeaderDesc')}
           </p>
         </motion.div>
       </section>

@@ -8,6 +8,8 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [langMenuOpen, setLangMenuOpen] = useState(false)
+  const [packagesMenuOpen, setPackagesMenuOpen] = useState(false)
+  const [mobilePackagesOpen, setMobilePackagesOpen] = useState(false)
   const { language, setLanguage, t } = useLanguage()
 
   useEffect(() => {
@@ -20,10 +22,14 @@ const Navbar = () => {
 
   const navLinks = [
     { name: t('home'), path: '/' },
-    { name: t('hajjPackages'), path: '/hajj-packages' },
-    { name: t('umrahPackages'), path: '/umrah-packages' },
+    { name: t('gallery'), path: '/gallery' },
     { name: t('aboutUs'), path: '/about' },
     { name: t('contact'), path: '/contact' },
+  ]
+
+  const packageLinks = [
+    { name: t('hajjPackages'), path: '/hajj-packages' },
+    { name: t('umrahPackages'), path: '/umrah-packages' },
   ]
 
   const languages = [
@@ -66,23 +72,74 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link, index) => (
-            <motion.div
-              key={link.name}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Link
-                to={link.path}
-                className="text-gray-700 font-medium hover:text-green-700 relative group transition-colors"
-              >
-                {link.name}
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></span>
-              </Link>
-            </motion.div>
-          ))}
+        <div className="hidden lg:flex items-center gap-7">
+          <Link
+            to="/"
+            className="text-gray-700 font-medium hover:text-green-700 relative group transition-colors"
+          >
+            {t('home')}
+            <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></span>
+          </Link>
+
+          {/* Packages Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setPackagesMenuOpen(true)}
+            onMouseLeave={() => setPackagesMenuOpen(false)}
+          >
+            <button className="flex items-center gap-1 text-gray-700 font-medium hover:text-green-700 transition-colors">
+              {t('packagesMenu')}
+              <FiChevronDown className={`text-sm transition-transform ${packagesMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            <AnimatePresence>
+              {packagesMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute left-0 top-full pt-3 w-52"
+                >
+                  <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                    {packageLinks.map((link) => (
+                      <Link
+                        key={link.name}
+                        to={link.path}
+                        className="block px-5 py-3 text-sm text-gray-700 hover:bg-green-50 hover:text-green-700 transition-colors border-b border-gray-50 last:border-b-0"
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <Link
+            to="/gallery"
+            className="text-gray-700 font-medium hover:text-green-700 relative group transition-colors"
+          >
+            {t('gallery')}
+            <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></span>
+          </Link>
+
+          <Link
+            to="/about"
+            className="text-gray-700 font-medium hover:text-green-700 relative group transition-colors"
+          >
+            {t('aboutUs')}
+            <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></span>
+          </Link>
+
+          <Link
+            to="/contact"
+            className="text-gray-700 font-medium hover:text-green-700 relative group transition-colors"
+          >
+            {t('contact')}
+            <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 group-hover:w-full transition-all duration-300"></span>
+          </Link>
 
           {/* Language Switcher - Desktop */}
           <div className="relative">
@@ -180,22 +237,67 @@ const Navbar = () => {
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="lg:hidden bg-white shadow-lg px-6 py-4 flex flex-col gap-4"
+          className="lg:hidden bg-white shadow-lg px-6 py-4 flex flex-col gap-1"
         >
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              onClick={() => setIsOpen(false)}
-              className="text-gray-700 font-medium hover:text-green-700 border-b border-gray-100 pb-2"
+          <Link
+            to="/"
+            onClick={() => setIsOpen(false)}
+            className="text-gray-700 font-medium hover:text-green-700 border-b border-gray-100 py-3"
+          >
+            {t('home')}
+          </Link>
+
+          {/* Mobile Packages Dropdown */}
+          <div className="border-b border-gray-100">
+            <button
+              onClick={() => setMobilePackagesOpen(!mobilePackagesOpen)}
+              className="w-full flex items-center justify-between text-gray-700 font-medium hover:text-green-700 py-3"
             >
-              {link.name}
-            </Link>
-          ))}
+              {t('packagesMenu')}
+              <FiChevronDown className={`text-sm transition-transform ${mobilePackagesOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {mobilePackagesOpen && (
+              <div className="pb-2 pl-4 flex flex-col gap-1">
+                {packageLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    onClick={() => setIsOpen(false)}
+                    className="text-gray-600 text-sm hover:text-green-700 py-2"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <Link
+            to="/gallery"
+            onClick={() => setIsOpen(false)}
+            className="text-gray-700 font-medium hover:text-green-700 border-b border-gray-100 py-3"
+          >
+            {t('gallery')}
+          </Link>
+          <Link
+            to="/about"
+            onClick={() => setIsOpen(false)}
+            className="text-gray-700 font-medium hover:text-green-700 border-b border-gray-100 py-3"
+          >
+            {t('aboutUs')}
+          </Link>
           <Link
             to="/contact"
             onClick={() => setIsOpen(false)}
-            className="bg-green-700 text-white text-center px-5 py-2 rounded-full font-medium"
+            className="text-gray-700 font-medium hover:text-green-700 border-b border-gray-100 py-3"
+          >
+            {t('contact')}
+          </Link>
+
+          <Link
+            to="/contact"
+            onClick={() => setIsOpen(false)}
+            className="bg-green-700 text-white text-center px-5 py-2.5 rounded-full font-medium mt-3"
           >
             {t('bookNow')}
           </Link>

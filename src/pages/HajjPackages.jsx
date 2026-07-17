@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import HajjCountdown from '../components/HajjCountdown'
 import { Link } from 'react-router-dom'
 import { FiCheck, FiStar } from 'react-icons/fi'
 import { FaKaaba } from 'react-icons/fa'
@@ -34,7 +35,7 @@ const HajjPackages = () => {
           </p>
         </motion.div>
       </section>
-
+   <HajjCountdown />
       {/* Packages Grid */}
       <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-6 sm:px-10">

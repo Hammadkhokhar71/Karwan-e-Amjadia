@@ -65,7 +65,7 @@ const AboutUs = () => {
             transition={{ duration: 0.7 }}
           >
             <img
-              src="/images/madina.jpg"
+              src="/images/madina.avif"
               alt="Karwan-e-Amjadia History"
               className="rounded-2xl shadow-xl w-full h-[400px] object-cover"
             />

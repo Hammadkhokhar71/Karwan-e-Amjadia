@@ -1,7 +1,13 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import emailjs from '@emailjs/browser'
 import { FiUser, FiMail, FiPhone, FiMessageSquare, FiSend } from 'react-icons/fi'
 import { useLanguage } from '../context/LanguageContext'
+
+// EmailJS Credentials
+const SERVICE_ID = 'service_kmal2mp'
+const TEMPLATE_ID = 'template_ymc75la'
+const PUBLIC_KEY = '1msgPS6GHYlY_NQvB'
 
 const ContactForm = () => {
   const { t } = useLanguage()
@@ -16,6 +22,8 @@ const ContactForm = () => {
 
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -43,19 +51,39 @@ const ContactForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (validate()) {
-      console.log('Form Data:', formData)
-      setSubmitted(true)
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        package: 'Umrah Package',
-        message: '',
-      })
+    if (!validate()) return
 
-      setTimeout(() => setSubmitted(false), 4000)
+    setSending(true)
+    setSendError(false)
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone,
+      package: formData.package,
+      message: formData.message,
     }
+
+    emailjs
+      .send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
+      .then(() => {
+        setSubmitted(true)
+        setSending(false)
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          package: 'Umrah Package',
+          message: '',
+        })
+        setTimeout(() => setSubmitted(false), 5000)
+      })
+      .catch((error) => {
+        console.error('Email send error:', error)
+        setSendError(true)
+        setSending(false)
+        setTimeout(() => setSendError(false), 5000)
+      })
   }
 
   return (
@@ -208,10 +236,11 @@ const ContactForm = () => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             type="submit"
-            className="w-full bg-green-700 hover:bg-green-800 text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-300"
+            disabled={sending}
+            className="w-full bg-green-700 hover:bg-green-800 disabled:opacity-60 disabled:cursor-not-allowed text-white py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all duration-300"
           >
             <FiSend />
-            {t('send')}
+            {sending ? 'Bhej Raha Hai...' : t('send')}
           </motion.button>
 
           {/* Success Message */}
@@ -222,6 +251,17 @@ const ContactForm = () => {
               className="bg-green-100 text-green-700 text-center py-3 rounded-xl font-medium"
             >
               {t('successMsg')}
+            </motion.div>
+          )}
+
+          {/* Error Message */}
+          {sendError && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-red-100 text-red-700 text-center py-3 rounded-xl font-medium"
+            >
+              ❌ Kuch masla ho gaya, dobara koshish karein ya humein call karein.
             </motion.div>
           )}
         </motion.form>

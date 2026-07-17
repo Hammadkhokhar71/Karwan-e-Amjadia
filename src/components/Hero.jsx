@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { FiArrowRight, FiPhoneCall, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { FaMoon, FaStar } from 'react-icons/fa'
 import { useLanguage } from '../context/LanguageContext'
 
 const Hero = () => {
@@ -71,7 +72,7 @@ const Hero = () => {
         ))}
       </div>
 
-      {/* Floating decorative circles */}
+     {/* Floating decorative circles */}
       <motion.div
         animate={{ y: [0, -20, 0] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
@@ -82,6 +83,52 @@ const Hero = () => {
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute bottom-24 right-10 w-32 h-32 rounded-full bg-green-500/20 blur-2xl"
       ></motion.div>
+
+      {/* Floating Crescent Moon */}
+      <motion.div
+        animate={{ y: [0, -15, 0], rotate: [0, 8, 0] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-32 right-[12%] text-yellow-400/40 text-5xl sm:text-6xl z-[1]"
+      >
+        <FaMoon />
+      </motion.div>
+
+      {/* Floating Stars */}
+      <motion.div
+        animate={{ y: [0, -12, 0], opacity: [0.3, 0.8, 0.3] }}
+        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-[18%] left-[20%] text-yellow-300/60 text-lg z-[1]"
+      >
+        <FaStar />
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, 15, 0], opacity: [0.2, 0.7, 0.2] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute top-[40%] right-[22%] text-yellow-300/50 text-sm z-[1]"
+      >
+        <FaStar />
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, -10, 0], opacity: [0.3, 0.9, 0.3] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+        className="absolute bottom-[35%] left-[15%] text-yellow-300/60 text-base z-[1]"
+      >
+        <FaStar />
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, 10, 0], opacity: [0.2, 0.6, 0.2] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+        className="absolute top-[55%] right-[8%] text-yellow-300/50 text-xl z-[1]"
+      >
+        <FaStar />
+      </motion.div>
+      <motion.div
+        animate={{ y: [0, -8, 0], opacity: [0.3, 0.8, 0.3] }}
+        transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+        className="absolute bottom-[20%] right-[30%] text-yellow-300/40 text-sm z-[1]"
+      >
+        <FaStar />
+      </motion.div>
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto text-center px-6 pt-20">

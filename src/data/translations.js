@@ -140,6 +140,11 @@ export const translations = {
     emailTitle: 'Email Address',
     timingTitle: 'Office Timing',
     timingDetail: 'Mon - Sat: 9:00 AM - 8:00 PM',
+
+    aboutUs: 'About Us',
+    gallery: 'Gallery',
+
+    packagesMenu: 'Packages',
   },
 
   ur: {
@@ -228,6 +233,11 @@ export const translations = {
     ourServices: 'ہماری خدمات',
     getInTouch: 'رابطہ کریں',
     rightsReserved: 'جملہ حقوق محفوظ ہیں۔',
+
+    aboutUs: 'ہمارے بارے میں',
+    gallery: 'گیلری',
+
+    packagesMenu: 'پیکجز',
   },
 
   ar: {
@@ -316,5 +326,10 @@ export const translations = {
     ourServices: 'خدماتنا',
     getInTouch: 'تواصل معنا',
     rightsReserved: 'جميع الحقوق محفوظة.',
+
+    aboutUs: 'من نحن',
+    gallery: 'معرض الصور',
+
+    packagesMenu: 'الباقات',
   },
 }

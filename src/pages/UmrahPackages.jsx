@@ -4,8 +4,11 @@ import { FiCheck, FiStar } from 'react-icons/fi'
 import { FaMapMarkedAlt } from 'react-icons/fa'
 import { umrahPackages } from '../data/packages'
 import ContactForm from '../components/ContactForm'
+import { useLanguage } from '../context/LanguageContext'
 
 const UmrahPackages = () => {
+  const { t } = useLanguage()
+
   return (
     <div className="pt-24">
       
@@ -21,14 +24,13 @@ const UmrahPackages = () => {
           className="max-w-4xl mx-auto text-center px-6 relative z-10"
         >
           <span className="inline-flex items-center gap-2 bg-yellow-500/20 text-yellow-400 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-            <FaMapMarkedAlt /> Umrah Packages
+            <FaMapMarkedAlt /> {t('umrahHeaderTag')}
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold text-white mb-4">
-            Apna Umrah Package Chunein
+            {t('umrahHeaderTitle')}
           </h1>
           <p className="text-gray-200 max-w-2xl mx-auto">
-            Economy se le kar VIP tak, har budget ke mutabiq packages —
-            Karwan-e-Amjadia ke sath apna Umrah aasan banayein.
+            {t('umrahHeaderDesc')}
           </p>
         </motion.div>
       </section>
@@ -51,7 +53,7 @@ const UmrahPackages = () => {
               >
                 {pkg.popular && (
                   <div className="absolute top-4 right-4 z-10 bg-yellow-500 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1">
-                    <FiStar /> Popular
+                    <FiStar /> {t('popular')}
                   </div>
                 )}
 
@@ -75,7 +77,7 @@ const UmrahPackages = () => {
 
                   <p className="text-2xl font-bold text-green-700 mb-4">
                     {pkg.price}
-                    <span className="text-sm text-gray-500 font-normal"> / person</span>
+                    <span className="text-sm text-gray-500 font-normal"> {t('perPerson')}</span>
                   </p>
 
                   <div className="space-y-2 mb-6">
@@ -91,7 +93,7 @@ const UmrahPackages = () => {
                     to="/contact"
                     className="block text-center bg-green-700 hover:bg-green-800 text-white py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"
                   >
-                    Abhi Book Karein
+                    {t('bookPackage')}
                   </Link>
                 </div>
               </motion.div>
@@ -106,8 +108,7 @@ const UmrahPackages = () => {
             className="mt-12 bg-yellow-50 border border-yellow-200 rounded-2xl p-6 text-center"
           >
             <p className="text-gray-700 text-sm">
-              📌 Note: Tamam packages mein visa, ticket aur rehaish shamil
-              hai. Zyada maloomat ke liye hamari team se rabta karein.
+              {t('umrahNote')}
             </p>
           </motion.div>
         </div>
